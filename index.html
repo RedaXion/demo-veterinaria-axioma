@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clínica Veterinaria Valle Verde — Viña del Mar | Sitio Demostrativo</title>
-  <meta name="description" content="Clínica Veterinaria Valle Verde en Viña del Mar. Medicina preventiva, cirugía, peluquería y portal digital de mascotas." />
+  <meta name="theme-color" content="#1f4e43" id="metaThemeColor" />
+  <title>Clínica Veterinaria Valle Verde — Web & App Demostrativa</title>
+  <meta name="description" content="Clínica Veterinaria Valle Verde. Sitio web profesional, App Web instalable, Portal de Clientes y Panel Administrativo funcional." />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,8 +16,9 @@
   <!-- Demo Ribbon -->
   <div class="demo-bar">
     <div class="container demo-bar-inner">
-      <span class="demo-pill">SITIO DEMOSTRATIVO · PLAN INTERMEDIO</span>
-      <span class="demo-text">Ejemplo visual de web autoadministrable con Portal de Clientes y Panel de Gestión</span>
+      <span class="demo-pill">DEMO FUNCIONAL · PLAN INTERMEDIO + APP WEB</span>
+      <span class="demo-text">Agenda horas, usa el Portal de Clientes, edita el Panel Admin y prueba colores en vivo</span>
+      <button type="button" class="demo-reset-btn" id="resetDemoBtn" title="Restaurar datos de ejemplo">↻ Reiniciar datos</button>
     </div>
   </div>
 
@@ -41,13 +44,13 @@
         <a href="#portal">Portal Clientes</a>
         <a href="#panel-admin">Panel Admin</a>
         <a href="#equipo">Equipo</a>
-        <a href="#blog">Consejos</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-ghost btn-sm demo-action" data-demo="Inicio de sesión de clientes">Ingresar</button>
-        <button type="button" class="btn btn-primary btn-sm demo-action" data-demo="Agenda de horas online">Agendar hora</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="installPwaBtn" style="display:none;">📲 Instalar App</button>
+        <a href="#portal" class="btn btn-ghost btn-sm">Mi Mascota</a>
+        <button type="button" class="btn btn-primary btn-sm open-booking-btn">Agendar hora</button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
           <span></span><span></span><span></span>
         </button>
@@ -62,18 +65,18 @@
         <div class="hero-content">
           <div class="badge-soft">
             <span class="dot"></span>
-            Viña del Mar · Atención Integral y Urgencias
+            App Web Instalable · Atención Integral y Urgencias
           </div>
           <h1>Cuidado veterinario con <em>calidez</em>, ciencia y cercanía</h1>
           <p class="hero-lead">
-            Acompañamos cada etapa de la vida de tu perro o gato con medicina preventiva, diagnóstico moderno y un portal digital donde siempre tendrás a mano sus vacunas, recetas y controles.
+            Acompañamos cada etapa de la vida de tu perro o gato con medicina preventiva, diagnóstico moderno y una App Web donde siempre tendrás a mano sus vacunas, citas y ficha clínica.
           </p>
           <div class="hero-ctas">
-            <button type="button" class="btn btn-primary btn-lg demo-action" data-demo="Agendamiento de consulta veterinaria">
-              Reservar consulta
+            <button type="button" class="btn btn-primary btn-lg open-booking-btn">
+              📅 Reservar consulta ahora
             </button>
-            <a href="#portal" class="btn btn-outline btn-lg">
-              Ver Portal de Mascotas
+            <a href="#panel-admin" class="btn btn-outline btn-lg">
+              ⚙️ Probar Panel Admin
             </a>
           </div>
 
@@ -103,14 +106,14 @@
             <div class="fc-icon">🩺</div>
             <div>
               <strong>Carnet Digital Activo</strong>
-              <span>Vacunas, controles y recetas en línea</span>
+              <span>Vacunas, controles y citas en línea</span>
             </div>
           </div>
           <div class="floating-card floating-card-top">
             <span class="status-live"></span>
             <div>
-              <strong>Urgencias Diurnas</strong>
-              <span>Atención prioritaria sin espera</span>
+              <strong>Agenda Online 24/7</strong>
+              <span>Sincronizada con el Panel Admin</span>
             </div>
           </div>
         </div>
@@ -137,27 +140,27 @@
         <div class="trust-item">
           <span class="trust-icon">📱</span>
           <div>
-            <strong>Ficha clínica online</strong>
-            <p>Historial y recordatorios de vacunas para tutores.</p>
+            <strong>App Web para tutores</strong>
+            <p>Instalable en el celular sin bajar de App Store.</p>
           </div>
         </div>
         <div class="trust-item">
           <span class="trust-icon">✂️</span>
           <div>
             <strong>Peluquería dermatológica</strong>
-            <p>Baños medicados y estética con productos hipoalergénicos.</p>
+            <p>Baños medicados y estética hipoalergénica.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services -->
+    <!-- Services (Live synced with Admin Panel) -->
     <section class="section" id="servicios">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">NUESTROS SERVICIOS</span>
+          <span class="eyebrow">NUESTROS SERVICIOS · EDITABLES DESDE EL PANEL ADMIN</span>
           <h2>Todo lo que tu mascota necesita en un solo lugar</h2>
-          <p>Desde su primera vacuna hasta cirugías de especialidad, con seguimiento personalizado.</p>
+          <p>Precios y servicios conectados en vivo: si editas un valor en el Panel Administrativo, se actualiza aquí al instante.</p>
         </div>
 
         <div class="services-layout">
@@ -166,13 +169,13 @@
             <div class="service-feature-body">
               <span class="tag">Medicina Preventiva y Felina</span>
               <h3>Consultas Generales y Especialidades</h3>
-              <p>Controles sanos, medicina interna, dermatología, cardiología básica y manejo amigable especializado para gatos.</p>
+              <p>Controles sanos, medicina interna, dermatología y manejo amigable especializado para gatos.</p>
               <ul class="check-list">
                 <li>Vacunación completa y microchipeo Ley Cholito</li>
                 <li>Desparasitación interna y externa</li>
                 <li>Certificados de viaje nacional e internacional</li>
               </ul>
-              <button type="button" class="btn btn-primary btn-sm demo-action" data-demo="Reserva de consulta médica">Solicitar hora</button>
+              <button type="button" class="btn btn-primary btn-sm open-booking-btn" data-service="Consulta General">Reservar consulta</button>
             </div>
           </div>
 
@@ -187,141 +190,122 @@
                 <li>Baños dermatológicos con shampoo medicado</li>
                 <li>Limpieza de oídos, corte de uñas y perfume suave</li>
               </ul>
-              <button type="button" class="btn btn-primary btn-sm demo-action" data-demo="Reserva de peluquería y spa">Reservar peluquería</button>
+              <button type="button" class="btn btn-primary btn-sm open-booking-btn" data-service="Peluquería y Baño">Reservar peluquería</button>
             </div>
           </div>
         </div>
 
-        <div class="mini-services-grid">
-          <article class="mini-card">
-            <div class="mini-icon">💉</div>
-            <h4>Cirugía y Pabellón</h4>
-            <p>Esterilizaciones, profilaxis dental con ultrasonido y cirugías de tejidos blandos con monitoreo multiparámetro.</p>
-            <span class="mini-meta">Desde $45.000 · Evaluación previa</span>
-          </article>
-          <article class="mini-card">
-            <div class="mini-icon">🩻</div>
-            <h4>Ecografía y Exámenes</h4>
-            <p>Hemogramas, perfiles bioquímicos, test rápidos virales y ecografía abdominal sin salir de la clínica.</p>
-            <span class="mini-meta">Resultados en el día</span>
-          </article>
-          <article class="mini-card">
-            <div class="mini-icon">🦷</div>
-            <h4>Odontología Veterinaria</h4>
-            <p>Destartraje ultrasónico, pulido dental y prevención de enfermedad periodontal en perros y gatos.</p>
-            <span class="mini-meta">Anestesia inhalatoria segura</span>
-          </article>
-          <article class="mini-card">
-            <div class="mini-icon">🛍️</div>
-            <h4>Farmacia y Nutrición</h4>
-            <p>Alimentos medicados, suplementos articulares y antiparasitarios recomendados por nuestros médicos.</p>
-            <span class="mini-meta">Retiro en clínica</span>
-          </article>
+        <div class="mini-services-grid" id="publicServicesGrid">
+          <!-- Rendered dynamically from live state -->
         </div>
       </div>
     </section>
 
-    <!-- Client Portal (Plan Intermedio Showcase) -->
+    <!-- Functional Client Portal -->
     <section class="section section-tinted" id="portal">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">PORTAL DE CLIENTES · PLAN INTERMEDIO</span>
-          <h2>Registro de tutores y Carnet Digital de Mascotas</h2>
-          <p>Cada cliente puede crear su cuenta, revisar el historial de su mascota, descargar certificados y ver sus próximas horas.</p>
+          <span class="eyebrow">PORTAL DE CLIENTES · APP WEB FUNCIONAL</span>
+          <h2>Acceso para tutores y Carnet Digital de Mascotas</h2>
+          <p>Prueba iniciar sesión, cambiar entre mascotas, agregar una nueva mascota o imprimir su carnet de vacunas.</p>
         </div>
 
         <div class="portal-grid">
-          <!-- Auth Card (Demo) -->
-          <div class="auth-card">
-            <div class="auth-tabs">
-              <button type="button" class="auth-tab active demo-action" data-demo="Pestaña Iniciar Sesión">Iniciar sesión</button>
-              <button type="button" class="auth-tab demo-action" data-demo="Pestaña Crear Cuenta">Crear cuenta</button>
-            </div>
-            <h3>Acceso para Tutores</h3>
-            <p class="muted">Ingresa con tu correo registrado para ver la ficha de tus mascotas.</p>
-
-            <form class="demo-form" onsubmit="return false;">
-              <label>
-                <span>Correo electrónico</span>
-                <input type="email" value="camila.soto@ejemplo.cl" readonly />
-              </label>
-              <label>
-                <span>Contraseña</span>
-                <input type="password" value="••••••••••" readonly />
-              </label>
-              <div class="form-row-between">
-                <label class="checkbox-inline">
-                  <input type="checkbox" checked disabled /> Recordar sesión
-                </label>
-                <button type="button" class="link-btn demo-action" data-demo="Recuperación de contraseña">¿Olvidaste tu clave?</button>
+          <!-- Auth / Account Control -->
+          <div class="auth-card" id="portalAuthCard">
+            <div id="portalLoggedOutView">
+              <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth-tab="login">Iniciar sesión</button>
+                <button type="button" class="auth-tab" data-auth-tab="register">Crear cuenta</button>
               </div>
-              <button type="button" class="btn btn-primary btn-full demo-action" data-demo="Acceso al Portal de Clientes">
-                Entrar al portal
-              </button>
-            </form>
-            <p class="auth-footnote">Autenticación segura · Acceso desde celular o computador</p>
-          </div>
+              <h3 id="authTitle">Acceso para Tutores</h3>
+              <p class="muted" id="authSubtitle">Usa la cuenta demo precargada o registra un tutor nuevo.</p>
 
-          <!-- Logged-in Pet Profile Preview -->
-          <div class="portal-preview">
-            <div class="preview-topbar">
-              <div class="pet-identity">
-                <div class="pet-avatar">🐕</div>
+              <form class="demo-form" id="portalAuthForm">
+                <label id="authNameWrap" style="display:none;">
+                  <span>Nombre completo</span>
+                  <input type="text" id="authNameInput" placeholder="Ej. Patricia Vargas" />
+                </label>
+                <label>
+                  <span>Correo electrónico</span>
+                  <input type="email" id="authEmailInput" value="camila.soto@ejemplo.cl" required />
+                </label>
+                <label>
+                  <span>Contraseña</span>
+                  <input type="password" id="authPassInput" value="••••••••••" required />
+                </label>
+                <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">
+                  Entrar al portal
+                </button>
+              </form>
+              <p class="auth-footnote">Demo interactiva: entra directo con 1 clic para explorar</p>
+            </div>
+
+            <div id="portalLoggedInView" style="display:none;">
+              <div class="tutor-header">
+                <div class="tutor-avatar" id="tutorInitials">CS</div>
                 <div>
-                  <div class="pet-title-row">
-                    <h4>Luna</h4>
-                    <span class="pill-ok">Vacunas al día</span>
-                  </div>
-                  <p>Golden Retriever · Hembra · 3 años · Chip #956000014289104</p>
+                  <strong id="tutorNameDisplay">Camila Soto</strong>
+                  <span class="muted small-text" id="tutorEmailDisplay">camila.soto@ejemplo.cl</span>
                 </div>
               </div>
-              <button type="button" class="btn btn-outline btn-sm demo-action" data-demo="Descarga de Carnet de Vacunas PDF">
-                Descargar Carnet PDF
+
+              <div class="pet-selector-box">
+                <div class="pet-selector-head">
+                  <span class="subcard-label">MIS MASCOTAS</span>
+                  <button type="button" class="link-btn" id="openAddPetModalBtn">+ Agregar</button>
+                </div>
+                <div class="pet-pills" id="portalPetList"></div>
+              </div>
+
+              <div class="portal-quick-actions">
+                <button type="button" class="btn btn-primary btn-full open-booking-btn">📅 Agendar nueva hora</button>
+                <button type="button" class="btn btn-outline btn-full" id="printCarnetBtn">🖨️ Imprimir Carnet de Vacunas</button>
+                <button type="button" class="btn btn-ghost btn-full" id="portalLogoutBtn">Cerrar sesión</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Pet Dashboard -->
+          <div class="portal-preview" id="portalPetDashboard">
+            <div class="preview-topbar">
+              <div class="pet-identity">
+                <div class="pet-avatar" id="petAvatar">🐕</div>
+                <div>
+                  <div class="pet-title-row">
+                    <h4 id="petNameDisplay">Luna</h4>
+                    <span class="pill-ok" id="petStatusBadge">Vacunas al día</span>
+                  </div>
+                  <p id="petMetaDisplay">Golden Retriever · Hembra · 3 años · Chip #956000014289104</p>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="printCarnetTopBtn">
+                🖨️ Carnet PDF
               </button>
             </div>
 
             <div class="portal-cards-row">
               <div class="portal-subcard">
-                <span class="subcard-label">PRÓXIMA CITA</span>
-                <strong>Control Preventivo Anual</strong>
-                <p>Jueves 28 Dic · 11:30 hrs</p>
-                <span class="doctor-chip">Dra. Camila Morales</span>
+                <span class="subcard-label">PRÓXIMA CITA AGENDADA</span>
+                <strong id="petNextApptTitle">Control Preventivo Anual</strong>
+                <p id="petNextApptDate">Jueves 28 Dic · 11:30 hrs</p>
+                <span class="doctor-chip" id="petNextApptVet">Dra. Camila Morales</span>
               </div>
               <div class="portal-subcard">
                 <span class="subcard-label">ÚLTIMO PESO REGISTRADO</span>
-                <strong>26,4 kg</strong>
-                <p>Condición corporal óptima (5/9)</p>
-                <span class="doctor-chip chip-warm">Próxima desparasitación: Ene 2027</span>
+                <strong id="petWeightDisplay">26,4 kg</strong>
+                <p id="petCondDisplay">Condición corporal óptima</p>
+                <span class="doctor-chip chip-warm" id="petSpeciesChip">Canino</span>
               </div>
             </div>
 
             <div class="vaccine-box">
               <div class="vaccine-box-head">
-                <h5>Calendario de Vacunación</h5>
-                <button type="button" class="link-btn demo-action" data-demo="Historial completo de vacunas">Ver historial completo</button>
+                <h5>Calendario de Vacunación y Controles</h5>
+                <span class="small-text muted">Sincronizado con el Panel Admin</span>
               </div>
-              <div class="vaccine-list">
-                <div class="vaccine-row">
-                  <div>
-                    <strong>Óctuple Canina</strong>
-                    <span>Aplicada: 14 Mar 2026</span>
-                  </div>
-                  <span class="pill-ok">Vigente hasta Mar 2027</span>
-                </div>
-                <div class="vaccine-row">
-                  <div>
-                    <strong>Antirrábica</strong>
-                    <span>Aplicada: 14 Mar 2026</span>
-                  </div>
-                  <span class="pill-ok">Vigente hasta Mar 2027</span>
-                </div>
-                <div class="vaccine-row">
-                  <div>
-                    <strong>Antiparasitario Externo (Bravecto)</strong>
-                    <span>Última dosis: 10 Oct 2026</span>
-                  </div>
-                  <span class="pill-warn">Renovar en 20 días</span>
-                </div>
+              <div class="vaccine-list" id="petVaccinesList">
+                <!-- Rendered dynamically -->
               </div>
             </div>
           </div>
@@ -329,13 +313,13 @@
       </div>
     </section>
 
-    <!-- Admin Panel Preview (Plan Intermedio Showcase) -->
+    <!-- Functional Admin Dashboard -->
     <section class="section" id="panel-admin">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">GESTIÓN INTERNA · PLAN INTERMEDIO</span>
-          <h2>Panel Administrativo sencillo para tu equipo</h2>
-          <p>Actualiza servicios, publica artículos, administra pacientes registrados y controla la agenda diaria sin depender de terceros.</p>
+          <span class="eyebrow">PANEL ADMINISTRATIVO 100% FUNCIONAL · PRUÉBALO EN VIVO</span>
+          <h2>Gestiona toda tu clínica sin conocimientos técnicos</h2>
+          <p>Cambia estados de citas, agrega pacientes o vacunas, actualiza precios en vivo y revisa las consultas enviadas desde la web.</p>
         </div>
 
         <div class="admin-window">
@@ -344,93 +328,141 @@
               <span></span><span></span><span></span>
             </div>
             <div class="window-url">admin.veterinariavalleverde.cl/panel</div>
-            <span class="admin-badge">Vista previa interactiva</span>
+            <span class="admin-badge">🟢 En vivo (interactivo)</span>
           </div>
 
           <div class="admin-body">
-            <aside class="admin-sidebar">
-              <div class="admin-nav-item active">📊 Resumen diario</div>
-              <button type="button" class="admin-nav-item demo-action" data-demo="Módulo de Agenda de Citas">📅 Agenda y horas</button>
-              <button type="button" class="admin-nav-item demo-action" data-demo="Módulo de Pacientes y Fichas">🐾 Pacientes (428)</button>
-              <button type="button" class="admin-nav-item demo-action" data-demo="Gestor de Servicios y Precios">📝 Servicios y precios</button>
-              <button type="button" class="admin-nav-item demo-action" data-demo="Gestor de Blog y Noticias">📰 Blog y consejos</button>
-              <button type="button" class="admin-nav-item demo-action" data-demo="Configuración de Horarios">⚙️ Horarios y sede</button>
+            <aside class="admin-sidebar" id="adminSidebar">
+              <button type="button" class="admin-nav-item active" data-admin-tab="resumen">📊 Resumen diario</button>
+              <button type="button" class="admin-nav-item" data-admin-tab="agenda">📅 Agenda y horas</button>
+              <button type="button" class="admin-nav-item" data-admin-tab="pacientes">🐾 Pacientes (<span id="navPetCount">4</span>)</button>
+              <button type="button" class="admin-nav-item" data-admin-tab="servicios">📝 Servicios y precios</button>
+              <button type="button" class="admin-nav-item" data-admin-tab="mensajes">✉️ Consultas web (<span id="navMsgCount">1</span>)</button>
             </aside>
 
             <div class="admin-main">
-              <div class="admin-main-head">
-                <div>
-                  <h4>Resumen del día — Lunes 21 de Diciembre</h4>
-                  <p class="muted">Gestión centralizada de citas, tutores y contenidos web.</p>
+              <!-- TAB 1: RESUMEN -->
+              <div class="admin-tab-panel active" id="adminTab-resumen">
+                <div class="admin-main-head">
+                  <div>
+                    <h4>Resumen del día — Panel Directivo</h4>
+                    <p class="muted">Haz clic en el estado de cualquier cita para avanzarlo en tiempo real.</p>
+                  </div>
+                  <div class="admin-head-actions">
+                    <button type="button" class="btn btn-outline btn-sm open-booking-btn">+ Nueva cita</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="adminNewPatientBtn">+ Nuevo paciente</button>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-primary btn-sm demo-action" data-demo="Formulario Nuevo Paciente">+ Nuevo paciente</button>
+
+                <div class="kpi-grid">
+                  <div class="kpi-card">
+                    <span>Citas agendadas</span>
+                    <strong id="kpiAppts">4</strong>
+                    <small class="kpi-up" id="kpiAttended">1 atendida hoy</small>
+                  </div>
+                  <div class="kpi-card">
+                    <span>Pacientes en ficha</span>
+                    <strong id="kpiPatients">4</strong>
+                    <small class="kpi-up">Activos en sistema</small>
+                  </div>
+                  <div class="kpi-card">
+                    <span>Vacunas por renovar</span>
+                    <strong id="kpiVaccinesDue">2</strong>
+                    <small class="kpi-warn">Aviso automático</small>
+                  </div>
+                  <div class="kpi-card">
+                    <span>Consultas web</span>
+                    <strong id="kpiMessages">1</strong>
+                    <small>Desde formulario</small>
+                  </div>
+                </div>
+
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Fecha / Hora</th>
+                        <th>Mascota / Tutor</th>
+                        <th>Servicio</th>
+                        <th>Profesional</th>
+                        <th>Estado (clic para cambiar)</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminSummaryTableBody"></tbody>
+                  </table>
+                </div>
               </div>
 
-              <div class="kpi-grid">
-                <div class="kpi-card">
-                  <span>Citas programadas hoy</span>
-                  <strong>14</strong>
-                  <small class="kpi-up">100% confirmadas</small>
+              <!-- TAB 2: AGENDA -->
+              <div class="admin-tab-panel" id="adminTab-agenda">
+                <div class="admin-main-head">
+                  <div>
+                    <h4>Agenda de Horas Online</h4>
+                    <p class="muted">Filtra citas, cambia su estado o registra una nueva hora manualmente.</p>
+                  </div>
+                  <div class="admin-head-actions">
+                    <select id="agendaFilterSelect" class="admin-select">
+                      <option value="Todas">Todos los estados</option>
+                      <option value="Confirmada">Confirmada</option>
+                      <option value="En consulta">En consulta</option>
+                      <option value="Atendida">Atendida</option>
+                      <option value="Cancelada">Cancelada</option>
+                    </select>
+                    <button type="button" class="btn btn-primary btn-sm open-booking-btn">+ Agendar hora</button>
+                  </div>
                 </div>
-                <div class="kpi-card">
-                  <span>Tutores registrados</span>
-                  <strong>428</strong>
-                  <small class="kpi-up">+24 este mes</small>
-                </div>
-                <div class="kpi-card">
-                  <span>Vacunas por vencer</span>
-                  <strong>9</strong>
-                  <small class="kpi-warn">Recordatorio listo</small>
-                </div>
-                <div class="kpi-card">
-                  <span>Artículos publicados</span>
-                  <strong>18</strong>
-                  <small>Editables en 1 clic</small>
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Fecha / Hora</th>
+                        <th>Mascota / Tutor</th>
+                        <th>Servicio</th>
+                        <th>Profesional</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody id="adminAgendaTableBody"></tbody>
+                  </table>
                 </div>
               </div>
 
-              <div class="admin-table-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Hora</th>
-                      <th>Mascota / Tutor</th>
-                      <th>Motivo</th>
-                      <th>Profesional</th>
-                      <th>Estado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>10:00</strong></td>
-                      <td>Milo (Gato) · Rodrigo Pérez</td>
-                      <td>Vacuna Triple Felina</td>
-                      <td>Dra. Sofía Herrera</td>
-                      <td><span class="pill-ok">Atendido</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>11:30</strong></td>
-                      <td>Luna (Golden) · Camila Soto</td>
-                      <td>Control preventivo</td>
-                      <td>Dra. Camila Morales</td>
-                      <td><span class="pill-info">En consulta</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>12:45</strong></td>
-                      <td>Toby (Poodle) · Andrea Muñoz</td>
-                      <td>Baño dermatológico</td>
-                      <td>Equipo Peluquería</td>
-                      <td><span class="pill-warn">Confirmado</span></td>
-                    </tr>
-                    <tr>
-                      <td><strong>15:15</strong></td>
-                      <td>Nala (Mestiza) · Felipe Araya</td>
-                      <td>Ecografía abdominal</td>
-                      <td>Dr. Matías Valenzuela</td>
-                      <td><span class="pill-warn">Confirmado</span></td>
-                    </tr>
-                  </tbody>
-                </table>
+              <!-- TAB 3: PACIENTES -->
+              <div class="admin-tab-panel" id="adminTab-pacientes">
+                <div class="admin-main-head">
+                  <div>
+                    <h4>Fichas Clínicas de Pacientes</h4>
+                    <p class="muted">Busca una mascota o agrega una vacuna nueva (se refleja al instante en el Portal de Clientes).</p>
+                  </div>
+                  <div class="admin-head-actions">
+                    <input type="search" id="patientSearchInput" class="admin-search" placeholder="Buscar mascota o tutor..." />
+                    <button type="button" class="btn btn-primary btn-sm" id="adminNewPatientBtn2">+ Nuevo paciente</button>
+                  </div>
+                </div>
+                <div class="patients-cards-grid" id="adminPatientsGrid"></div>
+              </div>
+
+              <!-- TAB 4: SERVICIOS Y PRECIOS -->
+              <div class="admin-tab-panel" id="adminTab-servicios">
+                <div class="admin-main-head">
+                  <div>
+                    <h4>Editor de Servicios y Precios en Vivo</h4>
+                    <p class="muted">Edita cualquier valor y presiona Guardar: se actualiza inmediatamente en la página pública.</p>
+                  </div>
+                </div>
+                <div class="services-editor-list" id="adminServicesEditor"></div>
+              </div>
+
+              <!-- TAB 5: MENSAJES -->
+              <div class="admin-tab-panel" id="adminTab-mensajes">
+                <div class="admin-main-head">
+                  <div>
+                    <h4>Consultas Recibidas desde la Web</h4>
+                    <p class="muted">Todo mensaje enviado desde el formulario de contacto llega aquí al instante.</p>
+                  </div>
+                </div>
+                <div class="messages-list" id="adminMessagesList"></div>
               </div>
             </div>
           </div>
@@ -480,57 +512,12 @@
       </div>
     </section>
 
-    <!-- Blog / Dynamic Content -->
-    <section class="section" id="blog">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="eyebrow">CONTENIDO DINÁMICO · BLOG VETERINARIO</span>
-            <h2>Consejos para cuidar mejor a tu mascota</h2>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm demo-action" data-demo="Archivo completo del Blog Veterinario">Ver todos los artículos</button>
-        </div>
-
-        <div class="blog-grid">
-          <article class="blog-card">
-            <span class="blog-cat">Prevención</span>
-            <h3>Calendario de vacunas para cachorros en Chile: guía rápida</h3>
-            <p>Conoce qué dosis necesita tu perro en sus primeros 4 meses y cuándo puede salir a pasear de forma segura.</p>
-            <div class="blog-footer">
-              <span>Lectura: 3 min</span>
-              <button type="button" class="link-btn demo-action" data-demo="Artículo sobre vacunas para cachorros">Leer más →</button>
-            </div>
-          </article>
-
-          <article class="blog-card">
-            <span class="blog-cat">Gatos</span>
-            <h3>Cómo reducir el estrés de tu gato antes de ir al veterinario</h3>
-            <p>Consejos prácticos con la jaula de transporte, feromonas y horarios tranquilos para visitas sin sustos.</p>
-            <div class="blog-footer">
-              <span>Lectura: 4 min</span>
-              <button type="button" class="link-btn demo-action" data-demo="Artículo sobre visitas sin estrés para gatos">Leer más →</button>
-            </div>
-          </article>
-
-          <article class="blog-card">
-            <span class="blog-cat">Temporada Estival</span>
-            <h3>Cuidados en verano: golpes de calor y espigas en paseos</h3>
-            <p>Identifica los primeros signos de agotamiento térmico y protege las almohadillas de tu mascota en días calurosos.</p>
-            <div class="blog-footer">
-              <span>Lectura: 3 min</span>
-              <button type="button" class="link-btn demo-action" data-demo="Artículo sobre cuidados de verano">Leer más →</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact & Location -->
-    <section class="section section-tinted" id="contacto">
+    <section class="section" id="contacto">
       <div class="container contact-grid">
         <div class="contact-info">
           <span class="eyebrow">UBICACIÓN Y CONTACTO</span>
-          <h2>Te esperamos en el corazón de Viña del Mar</h2>
+          <h2>Te esperamos con atención cálida y personalizada</h2>
           <p class="muted">Estacionamiento exclusivo para clientes y acceso adaptado para coches o jaulas de transporte.</p>
 
           <div class="contact-details">
@@ -538,7 +525,7 @@
               <span class="c-icon">📍</span>
               <div>
                 <strong>Dirección</strong>
-                <p>Av. Libertad 1248, Viña del Mar, Región de Valparaíso</p>
+                <p>Av. Principal 1248 · Región Metropolitana / Valparaíso</p>
               </div>
             </div>
             <div class="contact-item">
@@ -551,7 +538,7 @@
             <div class="contact-item">
               <span class="c-icon">📞</span>
               <div>
-                <strong>Teléfono y WhatsApp</strong>
+                <strong>Teléfono y Correo</strong>
                 <p>+56 9 5555 0194 · contacto@veterinariavalleverde.cl</p>
               </div>
             </div>
@@ -563,38 +550,38 @@
               <div class="map-pin">
                 <span>🐾</span>
                 <strong>Clínica Valle Verde</strong>
-                <small>Av. Libertad 1248, Viña del Mar</small>
+                <small>Mapa interactivo integrado con Google Maps</small>
               </div>
             </div>
             <div class="map-actions">
-              <span>Referencia: a 2 cuadras de Mall Marina</span>
-              <button type="button" class="link-btn demo-action" data-demo="Abrir ruta en Google Maps">Abrir en Google Maps →</button>
+              <span>Ubicación directa desde el celular del cliente</span>
+              <a href="#contacto" class="link-btn open-booking-btn">Agendar visita →</a>
             </div>
           </div>
         </div>
 
         <div class="contact-form-card">
-          <h3>Envíanos un mensaje</h3>
-          <p class="muted">¿Tienes dudas sobre una vacuna, examen o presupuesto? Escríbenos y te responderemos a la brevedad.</p>
+          <h3>Envíanos una consulta</h3>
+          <p class="muted">Pruébalo: el mensaje aparecerá al instante en el <strong>Panel Admin → Consultas web</strong>.</p>
 
-          <form class="demo-form" onsubmit="return false;">
+          <form class="demo-form" id="publicContactForm">
             <div class="form-two-col">
               <label>
                 <span>Tu nombre</span>
-                <input type="text" placeholder="Ej. Catalina Rojas" />
+                <input type="text" id="contactName" placeholder="Ej. Catalina Rojas" required />
               </label>
               <label>
                 <span>Nombre de tu mascota</span>
-                <input type="text" placeholder="Ej. Rocco (perro)" />
+                <input type="text" id="contactPet" placeholder="Ej. Rocco (perro)" required />
               </label>
             </div>
             <label>
               <span>Correo electrónico</span>
-              <input type="email" placeholder="nombre@correo.cl" />
+              <input type="email" id="contactEmail" placeholder="nombre@correo.cl" required />
             </label>
             <label>
               <span>Servicio de interés</span>
-              <select>
+              <select id="contactService">
                 <option>Consulta general / Vacunación</option>
                 <option>Peluquería y baño medicado</option>
                 <option>Cirugía o esterilización</option>
@@ -603,10 +590,10 @@
             </label>
             <label>
               <span>Mensaje</span>
-              <textarea rows="4" placeholder="Cuéntanos brevemente en qué podemos ayudarte..."></textarea>
+              <textarea id="contactMessage" rows="3" placeholder="Cuéntanos brevemente en qué podemos ayudarte..." required></textarea>
             </label>
-            <button type="button" class="btn btn-primary btn-full demo-action" data-demo="Envío de formulario de contacto">
-              Enviar consulta
+            <button type="submit" class="btn btn-primary btn-full">
+              Enviar consulta (aparece en Panel Admin)
             </button>
           </form>
         </div>
@@ -631,7 +618,7 @@
           </div>
         </div>
         <p class="footer-desc">
-          Medicina veterinaria integral en Viña del Mar. Sitio web demostrativo con diseño responsive, Portal de Clientes y Panel de Administración.
+          Demostración funcional de sitio web, App Web instalable, Portal de Clientes y Panel Administrativo para clínicas veterinarias.
         </p>
       </div>
 
@@ -643,34 +630,155 @@
           <li><a href="#portal">Portal de Clientes</a></li>
           <li><a href="#panel-admin">Panel Administrativo</a></li>
           <li><a href="#equipo">Equipo Médico</a></li>
-          <li><a href="#contacto">Ubicación y Contacto</a></li>
+          <li><a href="#contacto">Contacto</a></li>
         </ul>
       </div>
 
       <div>
-        <h5>Canales Rápidos</h5>
+        <h5>Personalización</h5>
         <ul class="footer-links">
-          <li><button type="button" class="footer-demo-link demo-action" data-demo="Instagram de la clínica">Instagram @valleverde.vet</button></li>
-          <li><button type="button" class="footer-demo-link demo-action" data-demo="Facebook de la clínica">Facebook Valle Verde Vet</button></li>
-          <li><button type="button" class="footer-demo-link demo-action" data-demo="WhatsApp directo de la clínica">WhatsApp Atención Directa</button></li>
+          <li>Colores, logo y tipografía a medida</li>
+          <li>Dominio propio (.cl) incluido</li>
+          <li>Hosting, respaldo y soporte mensual</li>
         </ul>
       </div>
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 Clínica Veterinaria Valle Verde — Datos e identidad ficticios para fines demostrativos.</span>
-      <span class="demo-tag-footer">Demo Plan Intermedio · Desarrollo Web Región de Valparaíso</span>
+      <span>© 2026 Clínica Veterinaria Valle Verde — Demostración interactiva de desarrollo web.</span>
+      <span class="demo-tag-footer">Demo Plan Intermedio + App Web · Christopher Rodríguez</span>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Demo Button -->
-  <button type="button" class="wa-float demo-action" data-demo="Botón flotante de WhatsApp" aria-label="WhatsApp demostrativo">
-    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
-      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.36 11.93-11.94 0-3.19-1.24-6.18-3.48-8.42zm-8.46 18.35h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.52-5.28c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.89-9.92 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-    </svg>
-  </button>
+  <!-- Mobile Web App Bottom Bar -->
+  <nav class="mobile-app-bar" aria-label="Navegación rápida app móvil">
+    <a href="#inicio"><span>🏠</span><small>Inicio</small></a>
+    <a href="#servicios"><span>🩺</span><small>Servicios</small></a>
+    <button type="button" class="mobile-app-cta open-booking-btn"><span>📅</span><small>Agendar</small></button>
+    <a href="#portal"><span>🐾</span><small>Portal</small></a>
+    <a href="#panel-admin"><span>⚙️</span><small>Admin</small></a>
+  </nav>
 
-  <!-- Demo Toast -->
+  <!-- Live Color Theme Switcher (for sales meeting!) -->
+  <div class="theme-switcher" id="themeSwitcher">
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Probar colores de marca">
+      🎨 <span>Color</span>
+    </button>
+    <div class="theme-palette-panel" id="themePalettePanel">
+      <strong>¿En qué color la prefieres?</strong>
+      <div class="swatches">
+        <button type="button" class="swatch active" data-theme="sage" style="--sw:#1f4e43;" title="Verde Salvia">Verde</button>
+        <button type="button" class="swatch" data-theme="ocean" style="--sw:#1b4d7e;" title="Azul Clínico">Azul</button>
+        <button type="button" class="swatch" data-theme="terracotta" style="--sw:#9c4427;" title="Terracota Cálido">Terracota</button>
+        <button type="button" class="swatch" data-theme="plum" style="--sw:#5b356b;" title="Lavanda Boutique">Lavanda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Agendar Hora -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📅 Agendar Hora Veterinaria</h3>
+        <button type="button" class="modal-close" data-close-modal="bookingModal">&times;</button>
+      </div>
+      <p class="muted small-text">La cita se guarda en vivo en el Panel Administrativo y en el Portal de Clientes.</p>
+      <form class="demo-form" id="bookingForm">
+        <div class="form-two-col">
+          <label>
+            <span>Nombre de la mascota</span>
+            <input type="text" id="bkPet" placeholder="Ej. Luna" required />
+          </label>
+          <label>
+            <span>Nombre del tutor</span>
+            <input type="text" id="bkTutor" placeholder="Ej. Camila Soto" required />
+          </label>
+        </div>
+        <div class="form-two-col">
+          <label>
+            <span>Servicio</span>
+            <select id="bkService">
+              <option>Consulta General</option>
+              <option>Vacunación</option>
+              <option>Peluquería y Baño</option>
+              <option>Ecografía y Exámenes</option>
+              <option>Cirugía / Evaluación</option>
+            </select>
+          </label>
+          <label>
+            <span>Profesional</span>
+            <select id="bkVet">
+              <option>Dra. Camila Morales</option>
+              <option>Dr. Matías Valenzuela</option>
+              <option>Dra. Sofía Herrera</option>
+              <option>Equipo Peluquería</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-two-col">
+          <label>
+            <span>Fecha</span>
+            <input type="date" id="bkDate" required />
+          </label>
+          <label>
+            <span>Hora</span>
+            <select id="bkTime">
+              <option>09:30</option>
+              <option>10:30</option>
+              <option>11:30</option>
+              <option>12:30</option>
+              <option>15:30</option>
+              <option>16:30</option>
+              <option>17:30</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirmar reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Nuevo Paciente -->
+  <div class="modal-backdrop" id="patientModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🐾 Registrar Nueva Mascota</h3>
+        <button type="button" class="modal-close" data-close-modal="patientModal">&times;</button>
+      </div>
+      <form class="demo-form" id="patientForm">
+        <div class="form-two-col">
+          <label>
+            <span>Nombre de mascota</span>
+            <input type="text" id="ptName" placeholder="Ej. Max" required />
+          </label>
+          <label>
+            <span>Especie</span>
+            <select id="ptSpecies">
+              <option value="Canino">Perro (Canino)</option>
+              <option value="Felino">Gato (Felino)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-two-col">
+          <label>
+            <span>Raza</span>
+            <input type="text" id="ptBreed" placeholder="Ej. Mestizo / Poodle" required />
+          </label>
+          <label>
+            <span>Edad / Peso</span>
+            <input type="text" id="ptWeight" placeholder="Ej. 2 años · 11,5 kg" required />
+          </label>
+        </div>
+        <label>
+          <span>Nombre del tutor</span>
+          <input type="text" id="ptTutor" placeholder="Ej. Camila Soto" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Guardar ficha clínica</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
   <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
 
   <script src="./script.js"></script>
