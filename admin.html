@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#122b26" id="metaThemeColor" />
+  <title>Administración — Clínica Veterinaria Teniente Cruz</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- PASSWORD GATE (Admin / Admin123) -->
+  <section class="admin-login-screen" id="adminLoginScreen">
+    <div class="admin-login-card">
+      <span class="eyebrow">Acceso Privado</span>
+      <h2>Panel Administrativo</h2>
+      <p class="muted small-text">Clínica Veterinaria Teniente Cruz · Uso exclusivo del equipo médico y dirección.</p>
+      <form class="demo-form" id="adminLoginForm">
+        <label>
+          <span>Usuario</span>
+          <input type="text" id="adminUser" placeholder="Admin" autocomplete="off" required />
+        </label>
+        <label>
+          <span>Contraseña</span>
+          <input type="password" id="adminPass" placeholder="••••••••" required />
+        </label>
+        <div class="login-error" id="adminLoginError">Usuario o contraseña incorrectos. Verifica las mayúsculas.</div>
+        <button type="submit" class="btn btn-primary btn-full">Ingresar al Panel</button>
+      </form>
+      <div style="margin-top:1.1rem; text-align:center;">
+        <a href="./index.html" class="link-btn">← Volver al sitio público</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED ADMIN SHELL -->
+  <div class="admin-shell" id="adminShell" style="display:none;">
+    <header class="admin-topbar">
+      <div>
+        <strong style="font-family:'DM Serif Display',serif; font-size:1.2rem; font-weight:400;">Clínica Veterinaria Teniente Cruz</strong>
+        <span style="opacity:0.75; font-size:0.82rem; margin-left:0.6rem;">Panel Directivo · Dra. Patricia Vargas</span>
+      </div>
+      <div class="admin-head-actions">
+        <a href="./index.html" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);">Ver sitio público</a>
+        <button type="button" class="btn btn-outline btn-sm" id="adminResetBtn" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);">↻ Reiniciar demo</button>
+        <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn" style="background:#fff; color:var(--primary);">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <button type="button" class="admin-nav-item active" data-admin-tab="calendario">📅 Agenda Médica</button>
+        <button type="button" class="admin-nav-item" data-admin-tab="pacientes">🐾 Pacientes y Vacunas (<span id="navPetCount">4</span>)</button>
+        <button type="button" class="admin-nav-item" data-admin-tab="servicios">📝 Servicios y Precios</button>
+        <button type="button" class="admin-nav-item" data-admin-tab="mensajes">✉️ Consultas Web (<span id="navMsgCount">1</span>)</button>
+      </aside>
+
+      <main class="admin-main">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span>Citas activas en agenda</span><strong id="kpiAppts">6</strong></div>
+          <div class="kpi-card"><span>Pacientes registrados</span><strong id="kpiPatients">4</strong></div>
+          <div class="kpi-card"><span>Alertas vacunas (≤5 días)</span><strong id="kpiAlerts">4</strong></div>
+          <div class="kpi-card"><span>Consultas web</span><strong id="kpiMsgs">1</strong></div>
+        </div>
+
+        <!-- TAB 1: GOOGLE CALENDAR-STYLE MEDICAL SCHEDULE + AVAILABILITY FINDER -->
+        <section class="admin-tab-panel active" id="adminTab-calendario">
+          <div class="avail-finder">
+            <div class="avail-controls">
+              <strong style="color:var(--primary); font-size:0.92rem;">🔍 Buscador de Disponibilidad por Hora:</strong>
+              <select id="availDaySelect" class="admin-select">
+                <option>Lunes</option><option>Martes</option><option selected>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option>
+              </select>
+              <select id="availTimeSelect" class="admin-select">
+                <option>09:00</option><option>10:00</option><option selected>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+            <div class="avail-results" id="availResults"></div>
+          </div>
+
+          <div class="cal-toolbar">
+            <div class="cal-view-pills">
+              <button type="button" class="cal-pill active" data-cal-mode="day">Vista Día (Columnas por Médico)</button>
+              <button type="button" class="cal-pill" data-cal-mode="week">Vista Semana (Google Calendar)</button>
+            </div>
+
+            <div class="doc-filter-pills" id="calDayPickerWrap">
+              <span class="small-text muted" style="align-self:center;">Día:</span>
+              <select id="calDaySelect" class="admin-select">
+                <option>Lunes</option><option>Martes</option><option selected>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option>
+              </select>
+            </div>
+
+            <div class="doc-filter-pills" id="calDocPickerWrap" style="display:none;">
+              <button type="button" class="cal-pill active" data-doc-filter="Dra. Patricia Vargas">Dra. Patricia Vargas</button>
+              <button type="button" class="cal-pill" data-doc-filter="Dra. Sofía Herrera">Dra. Sofía Herrera</button>
+              <button type="button" class="cal-pill" data-doc-filter="Dr. Matías Valenzuela">Dr. Matías Valenzuela</button>
+            </div>
+          </div>
+
+          <p class="small-text muted" style="margin:0 0 0.7rem;">Haz clic en cualquier bloque libre para agendar al instante, o haz clic en una cita agendada para cambiar su estado (Confirmada → En consulta → Atendida).</p>
+
+          <div class="cal-grid-wrap">
+            <table class="cal-table" id="calTable"></table>
+          </div>
+        </section>
+
+        <!-- TAB 2: PATIENTS & VACCINES -->
+        <section class="admin-tab-panel" id="adminTab-pacientes">
+          <div class="admin-main-head">
+            <div>
+              <h3>Fichas Clínicas y Recordatorios de Vacunación</h3>
+              <p class="muted small-text">Los avisos de 5, 3, 2 y 1 día se sincronizan automáticamente con el Portal de Clientes.</p>
+            </div>
+            <input type="search" id="patientSearchInput" class="admin-search" placeholder="Buscar mascota o tutor..." />
+          </div>
+          <div class="patients-cards-grid" id="adminPatientsGrid"></div>
+        </section>
+
+        <!-- TAB 3: SERVICES & PRICES -->
+        <section class="admin-tab-panel" id="adminTab-servicios">
+          <div class="admin-main-head">
+            <div>
+              <h3>Editor de Servicios y Precios</h3>
+              <p class="muted small-text">Cualquier cambio guardado aquí se refleja inmediatamente en la página pública de Servicios.</p>
+            </div>
+          </div>
+          <div class="services-editor-list" id="adminServicesEditor"></div>
+        </section>
+
+        <!-- TAB 4: WEB MESSAGES -->
+        <section class="admin-tab-panel" id="adminTab-mensajes">
+          <div class="admin-main-head">
+            <div>
+              <h3>Consultas Recibidas desde Contacto</h3>
+              <p class="muted small-text">Mensajes enviados desde la página pública de Contacto.</p>
+            </div>
+          </div>
+          <div class="messages-list" id="adminMessagesList"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Booking Modal (from Calendar Slot or Availability Finder) -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <div class="modal-head"><h3>Agendar en Calendario Médico</h3><button type="button" class="modal-close" data-close-modal="bookingModal">&times;</button></div>
+      <form class="demo-form" id="bookingForm">
+        <div class="form-two-col">
+          <label><span>Mascota</span><input type="text" id="bkPet" placeholder="Ej. Rocco" required /></label>
+          <label><span>Tutor</span><input type="text" id="bkTutor" placeholder="Ej. Catalina Rojas" required /></label>
+        </div>
+        <div class="form-two-col">
+          <label><span>Servicio</span><select id="bkService"><option>Consulta Médica General</option><option>Vacunación y Microchipeo</option><option>Ecografía y Laboratorio</option><option>Peluquería y Baño Medicado</option></select></label>
+          <label><span>Profesional</span><select id="bkVet"><option>Dra. Patricia Vargas</option><option>Dra. Sofía Herrera</option><option>Dr. Matías Valenzuela</option></select></label>
+        </div>
+        <div class="form-two-col">
+          <label><span>Día</span><select id="bkDay"><option>Lunes</option><option>Martes</option><option selected>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option></select></label>
+          <label><span>Hora</span><select id="bkTime"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Guardar en calendario</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

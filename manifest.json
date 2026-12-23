@@ -1,11 +1,11 @@
 {
-  "name": "Clínica Veterinaria Valle Verde — App Web",
-  "short_name": "Valle Verde Vet",
-  "description": "Sitio web, Portal de Mascotas y Panel Administrativo — Demo Plan Intermedio.",
+  "name": "Clínica Veterinaria Teniente Cruz — App Web",
+  "short_name": "Vet Teniente Cruz",
+  "description": "Sitio web, Portal de Mascotas con recordatorios de vacunas y Agenda Médica — Clínica Veterinaria Teniente Cruz (Pudahuel).",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#faf9f6",
-  "theme_color": "#1f4e43",
+  "theme_color": "#122b26",
   "lang": "es-CL",
   "icons": [
     {
