@@ -586,7 +586,7 @@ a { color: inherit; text-decoration: none; }
 .footer-desc { margin: 0.9rem 0 0; font-size: 0.86rem; color: #b4ccc5; max-width: 360px; }
 .footer h5 { margin: 0 0 0.8rem; color: #fff; font-size: 0.9rem; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; font-size: 0.86rem; }
-.footer-bottom { padding-top: 1.3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: #9cb8b0; }
+.footer-bottom { padding-top: 1.3rem; padding-right: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.78rem; color: #9cb8b0; }
 .footer-right-tools { display: flex; align-items: center; gap: 0.8rem; }
 .admin-gear-link {
   width: 32px;
