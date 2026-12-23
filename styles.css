@@ -682,3 +682,24 @@ a { color: inherit; text-decoration: none; }
   .menu-toggle { display: flex; }
   .portal-cards-row, .form-two-col, .service-edit-row, .trust-grid, .mini-services-grid, .kpi-grid { grid-template-columns: 1fr; }
 }
+
+.brand-logo-img {
+  height: 46px;
+  width: 46px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+  border: 1px solid var(--border);
+}
+.footer .brand-logo-img {
+  border-color: rgba(255,255,255,0.2);
+}
+.ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: inherit;
+}
+.ig-link:hover { text-decoration: underline; }
