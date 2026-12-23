@@ -4,7 +4,7 @@
 // portal, contacto, admin) + Vaccine 5/3/2/1-day Reminders + Visual Calendar.
 // =========================================================================
 
-const STORAGE_KEY = "vet_teniente_cruz_state_v3";
+const STORAGE_KEY = "vet_teniente_cruz_state_v4";
 const ADMIN_AUTH_KEY = "vet_tc_admin_logged_in";
 
 const DOCTORS = [
@@ -19,7 +19,7 @@ const HOURS = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "1
 const DEFAULT_STATE = {
   theme: "sage",
   tutor: {
-    loggedIn: true,
+    loggedIn: false,
     name: "Camila Soto",
     email: "camila.soto@ejemplo.cl"
   },
@@ -41,6 +41,8 @@ const DEFAULT_STATE = {
       age: "2 años",
       chip: "#956000018842011",
       tutor: "Camila Soto",
+      address: "Av. Teniente Cruz 1245, Pudahuel",
+      pin: "1234",
       vaccines: [
         { name: "Vacuna Triple Felina", date: "Próxima: en 2 días", daysLeft: 2, status: "Faltan 2 días" },
         { name: "Leucemia Felina", date: "Aplicada: 02 May 2026", daysLeft: 130, status: "Vigente" }
@@ -56,6 +58,8 @@ const DEFAULT_STATE = {
       age: "3 años",
       chip: "#956000014289104",
       tutor: "Camila Soto",
+      address: "Av. Teniente Cruz 1245, Pudahuel",
+      pin: "1234",
       vaccines: [
         { name: "Antiparasitario Externo", date: "Próxima: en 5 días", daysLeft: 5, status: "Faltan 5 días" },
         { name: "Óctuple Canina", date: "Aplicada: 14 Mar 2026", daysLeft: 80, status: "Vigente" },
@@ -72,6 +76,8 @@ const DEFAULT_STATE = {
       age: "5 años",
       chip: "#956000011203944",
       tutor: "Andrea Muñoz",
+      address: "Los Mares 8420, Pudahuel",
+      pin: "1234",
       vaccines: [
         { name: "Óctuple Canina", date: "Próxima: mañana", daysLeft: 1, status: "Falta 1 día" }
       ]
@@ -86,6 +92,8 @@ const DEFAULT_STATE = {
       age: "4 años",
       chip: "#956000017751209",
       tutor: "Felipe Araya",
+      address: "San Pablo 8910, Pudahuel",
+      pin: "1234",
       vaccines: [
         { name: "Antirrábica", date: "Próxima: en 3 días", daysLeft: 3, status: "Faltan 3 días" }
       ]
@@ -282,56 +290,14 @@ function renderPortalPage() {
   const loggedIn = document.getElementById("portalLoggedInView");
   if (!loggedOut || !loggedIn) return;
 
-  if (state.tutor.loggedIn) {
-    loggedOut.style.display = "none";
-    loggedIn.style.display = "block";
-    document.getElementById("tutorNameDisplay").textContent = state.tutor.name;
-    document.getElementById("tutorEmailDisplay").textContent = state.tutor.email;
-    document.getElementById("tutorInitials").textContent = state.tutor.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  } else {
+  if (!state.tutor.loggedIn) {
     loggedOut.style.display = "block";
     loggedIn.style.display = "none";
+    return;
   }
 
-  // Notifications box (5, 3, 2, 1 days before vaccine)
-  const notifContainer = document.getElementById("portalNotifList");
-  const alerts = getUpcomingVaccineAlerts();
-  if (notifContainer) {
-    notifContainer.innerHTML = alerts.length
-      ? alerts
-          .map(
-            (a) => `
-            <div class="notif-alert-item">
-              <div>
-                <strong>🔔 ${a.daysLeft === 1 ? "Mañana" : `Faltan ${a.daysLeft} días`}: ${a.vaccine} (${a.pet})</strong>
-                <div class="small-text muted">Recordatorio automático programado (avisos 5, 3, 2 y 1 día antes)</div>
-              </div>
-              <button type="button" class="btn btn-primary btn-sm open-booking-btn" data-service="Vacunación y Microchipeo">Agendar vacuna</button>
-            </div>`
-          )
-          .join("")
-      : `<p class="muted small-text">Todas las vacunas están al día.</p>`;
-    notifContainer.querySelectorAll(".open-booking-btn").forEach((b) =>
-      b.addEventListener("click", () => document.getElementById("bookingModal")?.classList.add("open"))
-    );
-  }
-
-  // Pet selector
-  const petList = document.getElementById("portalPetList");
-  const tutorPets = state.patients.filter((p) => p.tutor.toLowerCase() === state.tutor.name.toLowerCase());
-  const visiblePets = tutorPets.length ? tutorPets : state.patients.slice(0, 2);
-  if (!visiblePets.some((p) => p.id === state.selectedPetId)) state.selectedPetId = visiblePets[0]?.id;
-
-  petList.innerHTML = visiblePets
-    .map((p) => `<button type="button" class="pet-pill ${p.id === state.selectedPetId ? "active" : ""}" data-pet-id="${p.id}">${p.avatar} ${p.name}</button>`)
-    .join("");
-  petList.querySelectorAll(".pet-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.selectedPetId = btn.dataset.petId;
-      saveState();
-      renderPortalPage();
-    });
-  });
+  loggedOut.style.display = "none";
+  loggedIn.style.display = "block";
 
   const pet = state.patients.find((p) => p.id === state.selectedPetId) || state.patients[0];
   if (!pet) return;
@@ -339,17 +305,32 @@ function renderPortalPage() {
   const urgent = pet.vaccines.find((v) => typeof v.daysLeft === "number" && v.daysLeft <= 5);
   document.getElementById("petAvatar").textContent = pet.avatar;
   document.getElementById("petNameDisplay").textContent = pet.name;
+  document.getElementById("petMetaDisplay").textContent = `${pet.species === "Felino" ? "Gato/a" : "Perro/a"} · ${pet.breed}`;
+
   const badge = document.getElementById("petStatusBadge");
   badge.textContent = urgent ? (urgent.daysLeft === 1 ? "Falta 1 día" : `Faltan ${urgent.daysLeft} días`) : "Todo al día";
   badge.className = urgent ? (urgent.daysLeft <= 2 ? "pill-urgent" : "pill-warn") : "pill-ok";
-  document.getElementById("petMetaDisplay").textContent = `${pet.species === "Felino" ? "Tu gata" : "Tu perro"} · ${pet.breed}`;
+
+  const infoName = document.getElementById("petInfoName");
+  const infoTutor = document.getElementById("petInfoTutor");
+  const infoAddress = document.getElementById("petInfoAddress");
+  if (infoName) infoName.textContent = pet.name;
+  if (infoTutor) infoTutor.textContent = pet.tutor;
+  if (infoAddress) infoAddress.textContent = pet.address || "Pudahuel, Santiago";
 
   const msgEl = document.getElementById("simpleAlertMessage");
   if (msgEl) {
+    const firstName = pet.tutor.split(" ")[0];
     if (urgent) {
       const when = urgent.daysLeft === 1 ? "mañana" : `en ${urgent.daysLeft} días`;
-      const fecha = urgent.daysLeft === 2 ? "el Viernes 25 de Diciembre" : urgent.daysLeft === 5 ? "el Lunes 28 de Diciembre" : "esta semana";
-      msgEl.textContent = `🔔 Hola ${state.tutor.name.split(" ")[0]}, te toca venir al veterinario ${fecha} para ${urgent.name} de ${pet.name} (${when}).`;
+      const fecha = urgent.daysLeft === 1
+        ? "mañana Jueves 24 de Diciembre"
+        : urgent.daysLeft === 2
+          ? "el Viernes 25 de Diciembre"
+          : urgent.daysLeft === 3
+            ? "el Sábado 26 de Diciembre"
+            : "el Lunes 28 de Diciembre";
+      msgEl.textContent = `🔔 Hola ${firstName}, te toca venir al veterinario ${fecha} para ${urgent.name} de ${pet.name} (${when}).`;
     } else {
       msgEl.textContent = `✅ ${pet.name} está al día. Te avisaremos automáticamente 5, 3, 2 y 1 día antes de su próxima visita.`;
     }
@@ -362,26 +343,32 @@ function renderPortalPage() {
 }
 
 function initPortalInteractions() {
-  if (!document.getElementById("portalAuthForm")) return;
+  const form = document.getElementById("portalAuthForm");
+  if (!form) return;
 
-  let authMode = "login";
-  document.querySelectorAll(".auth-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      authMode = tab.dataset.authTab;
-      document.querySelectorAll(".auth-tab").forEach((t) => t.classList.toggle("active", t === tab));
-      document.getElementById("authNameWrap").style.display = authMode === "register" ? "block" : "none";
-      document.getElementById("authSubmitBtn").textContent = authMode === "register" ? "Crear cuenta e ingresar" : "Entrar al portal";
-    });
-  });
-
-  document.getElementById("portalAuthForm").addEventListener("submit", (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const email = document.getElementById("authEmailInput").value.trim() || "camila.soto@ejemplo.cl";
-    const name = authMode === "register" ? (document.getElementById("authNameInput").value.trim() || "Nuevo Tutor") : (email.includes("camila") ? "Camila Soto" : email.split("@")[0]);
-    state.tutor = { loggedIn: true, name, email };
+    const petNameInput = document.getElementById("authPetNameInput").value.trim().toLowerCase();
+    const pinInput = document.getElementById("authPetPinInput").value.trim();
+    const errEl = document.getElementById("portalLoginError");
+
+    const found = state.patients.find((p) => p.name.toLowerCase() === petNameInput);
+    const validPin = found ? (pinInput === (found.pin || "1234")) : false;
+
+    if (!found || !validPin) {
+      if (errEl) {
+        errEl.textContent = "No encontramos esa mascota o la clave no coincide. Prueba con Milo y clave 1234.";
+        errEl.style.display = "block";
+      }
+      return;
+    }
+
+    if (errEl) errEl.style.display = "none";
+    state.selectedPetId = found.id;
+    state.tutor = { loggedIn: true, name: found.tutor, email: "" };
     saveState();
     renderPortalPage();
-    showToast(`Bienvenido/a, ${name}`);
+    showToast(`🐾 Bienvenido/a a la ficha de ${found.name}`);
   });
 
   document.getElementById("portalLogoutBtn")?.addEventListener("click", () => {

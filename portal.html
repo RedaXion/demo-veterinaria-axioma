@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#122b26" id="metaThemeColor" />
-  <title>Mis Avisos — Clínica Veterinaria Teniente Cruz</title>
+  <title>Mi Mascota — Clínica Veterinaria Teniente Cruz</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,11 +22,11 @@
         <a href="./index.html">Inicio</a>
         <a href="./servicios.html">Servicios</a>
         <a href="./equipo.html">Equipo Médico</a>
-        <a href="./portal.html" class="active">Mis Avisos</a>
+        <a href="./portal.html" class="active">Mi Mascota</a>
         <a href="./contacto.html">Contacto</a>
       </nav>
       <div class="nav-actions">
-        <a href="./portal.html" class="notif-bell-btn" title="Mis avisos veterinarios">🔔<span class="notif-badge" id="headerNotifBadge">2</span></a>
+        <a href="./portal.html" class="notif-bell-btn" title="Mi Mascota">🔔<span class="notif-badge" id="headerNotifBadge">2</span></a>
         <button type="button" class="btn btn-primary btn-sm open-booking-btn">Agendar hora</button>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menú"><span></span><span></span><span></span></button>
       </div>
@@ -35,59 +35,75 @@
 
   <section class="page-banner">
     <div class="container">
-      <span class="eyebrow">Portal de Clientes</span>
-      <h1>Tus Avisos Veterinarios</h1>
-      <p>Simple y claro: aquí ves cuándo te toca traer a tu mascota y para qué, según lo que registró la doctora.</p>
+      <span class="eyebrow">Acceso para Tutores</span>
+      <h1>Mi Mascota</h1>
+      <p>Ingresa el nombre de tu mascota y tu clave para ver sus datos y qué es lo próximo que le toca en la clínica.</p>
     </div>
   </section>
 
   <main class="section">
-    <div class="container" style="max-width: 780px;">
-      <!-- Simple Tutor Greeting + Pet Switcher -->
-      <div class="auth-card" style="margin-bottom: 1.5rem;">
-        <div id="portalLoggedOutView">
-          <h3 style="margin:0 0 0.3rem;">Revisa los avisos de tu mascota</h3>
-          <p class="muted small-text" style="margin:0 0 1rem;">Ingresa con tu correo para ver las fechas que anotó la clínica.</p>
-          <form class="demo-form" id="portalAuthForm">
-            <label><span>Tu correo</span><input type="email" id="authEmailInput" value="camila.soto@ejemplo.cl" required /></label>
-            <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Ver mis avisos</button>
-          </form>
-        </div>
-
-        <div id="portalLoggedInView" style="display:none;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
-            <div class="tutor-header" style="margin:0; padding:0; border:0;">
-              <div class="tutor-avatar" id="tutorInitials">CS</div>
-              <div>
-                <strong id="tutorNameDisplay">Camila Soto</strong>
-                <span class="muted small-text" id="tutorEmailDisplay">camila.soto@ejemplo.cl</span>
-              </div>
-            </div>
-            <button type="button" class="link-btn" id="portalLogoutBtn">Cambiar cuenta</button>
-          </div>
-
-          <div class="pet-pills" id="portalPetList"></div>
-        </div>
+    <div class="container" style="max-width: 720px;">
+      <!-- Friendly Login Card: Nombre de la mascota + Clave -->
+      <div class="auth-card" id="portalLoggedOutView">
+        <h3 style="margin:0 0 0.35rem;">🐾 Ingresa a la ficha de tu mascota</h3>
+        <p class="muted small-text" style="margin:0 0 1.2rem;">Escribe el nombre de tu mascota y la clave que te entregamos en consulta.</p>
+        <form class="demo-form" id="portalAuthForm">
+          <label>
+            <span>Nombre de tu mascota</span>
+            <input type="text" id="authPetNameInput" value="Milo" placeholder="Ej. Milo, Luna, Toby o Nala" required />
+          </label>
+          <label>
+            <span>Clave</span>
+            <input type="password" id="authPetPinInput" value="1234" placeholder="Tu clave de acceso" required />
+          </label>
+          <p id="portalLoginError" class="small-text" style="color:#b91c1c; display:none; margin:0;"></p>
+          <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Ver mi mascota</button>
+        </form>
+        <p class="muted small-text" style="margin:1rem 0 0; text-align:center;">
+          Demo rápida: mascota <strong>Milo</strong> (o <strong>Luna</strong>, <strong>Toby</strong>, <strong>Nala</strong>) · clave <strong>1234</strong>
+        </p>
       </div>
 
-      <!-- ONE Clear, Friendly Reminder Card -->
-      <div class="portal-preview" id="simpleReminderCard">
+      <!-- Friendly Pet Info + Next Upcoming Visit -->
+      <div class="portal-preview" id="portalLoggedInView" style="display:none;">
         <div class="preview-topbar">
           <div class="pet-identity">
             <div class="pet-avatar" id="petAvatar">🐈</div>
             <div>
               <h4 id="petNameDisplay">Milo</h4>
-              <p id="petMetaDisplay">Tu gata</p>
+              <p id="petMetaDisplay">Gata Europea</p>
             </div>
           </div>
-          <span class="pill-urgent" id="petStatusBadge">Faltan 2 días</span>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <span class="pill-urgent" id="petStatusBadge">Faltan 2 días</span>
+            <button type="button" class="link-btn" id="portalLogoutBtn">Salir</button>
+          </div>
         </div>
 
-        <!-- The Plain-Language Message Christopher Asked For -->
-        <div class="notif-alerts-box" style="margin-bottom:1.25rem;">
-          <span class="subcard-label" style="color:#92400e;">AVISO DE TU VETERINARIA</span>
-          <p id="simpleAlertMessage" style="font-size:1.12rem; font-weight:700; color:#1a211f; margin:0.35rem 0 0.9rem; line-height:1.45;">
-            🔔 Hola Camila, te toca venir al veterinario el Viernes 25 de Diciembre para la Vacuna Triple Felina de Milo (faltan 2 días).
+        <!-- Basic Info: Nombre, Tutor, Dirección -->
+        <div class="portal-subcard" style="margin-bottom:1.15rem;">
+          <span class="subcard-label">DATOS DE TU MASCOTA</span>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.85rem; margin-top:0.55rem;">
+            <div>
+              <span class="muted small-text" style="display:block;">Nombre</span>
+              <strong id="petInfoName">Milo</strong>
+            </div>
+            <div>
+              <span class="muted small-text" style="display:block;">Tutor</span>
+              <strong id="petInfoTutor">Camila Soto</strong>
+            </div>
+            <div>
+              <span class="muted small-text" style="display:block;">Dirección</span>
+              <strong id="petInfoAddress">Av. Teniente Cruz 1245, Pudahuel</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- What's Coming Next (Plain-Language Notice) -->
+        <div class="notif-alerts-box" style="margin-bottom:1.15rem;">
+          <span class="subcard-label" style="color:#92400e;">QUÉ ES LO PRÓXIMO QUE VIENE</span>
+          <p id="simpleAlertMessage" style="font-size:1.08rem; font-weight:700; color:#1a211f; margin:0.4rem 0 0.9rem; line-height:1.45;">
+            🔔 Hola Camila, te toca venir al veterinario el Viernes 25 de Diciembre para Vacuna Triple Felina de Milo (en 2 días).
           </p>
           <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary btn-sm open-booking-btn" data-service="Vacunación">Agendar esta visita</button>
@@ -119,7 +135,7 @@
     <a href="./index.html"><span>🏠</span><small>Inicio</small></a>
     <a href="./servicios.html"><span>🩺</span><small>Servicios</small></a>
     <button type="button" class="open-booking-btn"><span>📅</span><small>Agendar</small></button>
-    <a href="./portal.html"><span>🔔</span><small>Avisos</small></a>
+    <a href="./portal.html"><span>🐾</span><small>Mi Mascota</small></a>
     <a href="./contacto.html"><span>📍</span><small>Contacto</small></a>
   </nav>
 
@@ -159,6 +175,7 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="./app.js"></script>
 </body>
 </html>
