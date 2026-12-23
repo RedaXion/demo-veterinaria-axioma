@@ -340,29 +340,25 @@ function renderPortalPage() {
   document.getElementById("petAvatar").textContent = pet.avatar;
   document.getElementById("petNameDisplay").textContent = pet.name;
   const badge = document.getElementById("petStatusBadge");
-  badge.textContent = urgent ? `Aviso: ${urgent.status}` : "Vacunas al día";
-  badge.className = urgent ? "pill-urgent" : "pill-ok";
-  document.getElementById("petMetaDisplay").textContent = `${pet.breed} · ${pet.age} · Chip ${pet.chip}`;
-  document.getElementById("petWeightDisplay").textContent = pet.weight;
-  document.getElementById("petSpeciesChip").textContent = pet.species;
+  badge.textContent = urgent ? (urgent.daysLeft === 1 ? "Falta 1 día" : `Faltan ${urgent.daysLeft} días`) : "Todo al día";
+  badge.className = urgent ? (urgent.daysLeft <= 2 ? "pill-urgent" : "pill-warn") : "pill-ok";
+  document.getElementById("petMetaDisplay").textContent = `${pet.species === "Felino" ? "Tu gata" : "Tu perro"} · ${pet.breed}`;
+
+  const msgEl = document.getElementById("simpleAlertMessage");
+  if (msgEl) {
+    if (urgent) {
+      const when = urgent.daysLeft === 1 ? "mañana" : `en ${urgent.daysLeft} días`;
+      const fecha = urgent.daysLeft === 2 ? "el Viernes 25 de Diciembre" : urgent.daysLeft === 5 ? "el Lunes 28 de Diciembre" : "esta semana";
+      msgEl.textContent = `🔔 Hola ${state.tutor.name.split(" ")[0]}, te toca venir al veterinario ${fecha} para ${urgent.name} de ${pet.name} (${when}).`;
+    } else {
+      msgEl.textContent = `✅ ${pet.name} está al día. Te avisaremos automáticamente 5, 3, 2 y 1 día antes de su próxima visita.`;
+    }
+  }
 
   const nextAppt = state.appointments.find((a) => a.pet.toLowerCase() === pet.name.toLowerCase() && a.status !== "Atendida" && a.status !== "Cancelada");
-  document.getElementById("petNextApptTitle").textContent = nextAppt ? nextAppt.service : "Sin citas pendientes";
-  document.getElementById("petNextApptDate").textContent = nextAppt ? `${nextAppt.day} · ${nextAppt.time} hrs` : "Reserva online cuando gustes";
-  document.getElementById("petNextApptVet").textContent = nextAppt ? nextAppt.doctor : "Disponible 24/7";
-
-  document.getElementById("petVaccinesList").innerHTML = pet.vaccines
-    .map(
-      (v) => `
-      <div class="vaccine-row">
-        <div>
-          <strong>${v.name}</strong>
-          <span>${v.date}</span>
-        </div>
-        <span class="${v.daysLeft <= 2 ? "pill-urgent" : v.daysLeft <= 5 ? "pill-warn" : "pill-ok"}">${v.status}</span>
-      </div>`
-    )
-    .join("");
+  document.getElementById("petNextApptTitle").textContent = nextAppt ? nextAppt.service : "Sin hora reservada todavía";
+  document.getElementById("petNextApptDate").textContent = nextAppt ? `${nextAppt.day} · ${nextAppt.time} hrs` : "Puedes agendar cuando te acomode";
+  document.getElementById("petNextApptVet").textContent = nextAppt ? nextAppt.doctor : "Clínica Veterinaria Teniente Cruz";
 }
 
 function initPortalInteractions() {
